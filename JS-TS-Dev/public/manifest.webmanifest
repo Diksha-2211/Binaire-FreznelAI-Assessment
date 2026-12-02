@@ -1,0 +1,9 @@
+{
+  "name": "JIVE Video Tool",
+  "short_name": "JIVE",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1f1f1f",
+  "theme_color": "#1f1f1f",
+  "icons": [{ "src": "/logo.png", "sizes": "170x170", "type": "image/png" }]
+}

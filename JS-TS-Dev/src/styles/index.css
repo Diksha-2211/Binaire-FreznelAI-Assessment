@@ -1,57 +1,218 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@fontsource-variable/source-sans-3';
+@import '@fontsource/saira-semi-condensed/600.css';
+@import '@fontsource/saira-semi-condensed/700.css';
 
-* {
-    box-sizing: border-box;
+@theme {
+  --font-sans: 'Source Sans 3 Variable', 'Adobe Clean', system-ui, sans-serif;
+  --font-display: 'Saira Semi Condensed', 'Source Sans 3 Variable', sans-serif;
+
+  --color-ink-900: #171717;
+  --color-ink-800: #1f1f1f;
+  --color-ink-700: #262626;
+  --color-ink-600: #2c2c2c;
+  --color-ink-500: #353535;
+  --color-ink-400: #444444;
+  --color-ink-300: #8a8a8a;
+  --color-ink-200: #b4b4b4;
+  --color-ink-100: #e8e8e8;
+
+  /* Text orange is 6.9:1 on ink-800; the fill orange carries white text at 4.6:1. */
+  --color-accent: #e8873a;
+  --color-accent-fill: #b65f1d;
+  --color-accent-hover: #c86c26;
+  --color-danger: #ff6b5b;
+  --color-ok: #3ccf7a;
+
+  --animate-pulse-dot: pulse-dot 1.8s ease-out infinite;
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-body {
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); }
+  70% { box-shadow: 0 0 0 6px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
     margin: 0;
-    font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
-    background-color: #1b2838;
-    color: #c7d5e0;
-    overflow-x: hidden;
+    background: var(--color-ink-900);
+    color: var(--color-ink-100);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  sp-theme {
+    display: block;
+    height: 100%;
+    background: transparent;
+    --spectrum-accent-background-color-default: var(--color-accent-fill);
+    --spectrum-accent-background-color-hover: var(--color-accent-hover);
+    --spectrum-accent-background-color-down: #a65418;
+    --spectrum-accent-content-color-default: var(--color-accent);
+    --spectrum-focus-indicator-color: var(--color-accent);
+    --spectrum-font-family-base: var(--font-sans);
+    --spectrum-sans-font-family-stack: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  }
 }
 
-/* Custom Steam Scrollbar */
-::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+@layer components {
+  .app-frame {
+    position: relative;
+    height: 100%;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 8px;
+    top: -40px;
+    z-index: 100;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--color-accent-fill);
+    color: #fff;
+    font-size: 13px;
+    transition: top 0.15s;
+  }
+  .skip-link:focus {
+    top: 8px;
+  }
+
+  /* Spectrum action buttons in the rails and title bar, tuned to the reference greys */
+  .rail-btn,
+  .bar-btn {
+    --mod-actionbutton-content-color-default: var(--color-ink-300);
+    --mod-actionbutton-content-color-hover: var(--color-ink-100);
+    --mod-actionbutton-content-color-down: var(--color-white);
+    --mod-actionbutton-content-color-focus: var(--color-ink-100);
+    --mod-actionbutton-background-color-hover: rgb(255 255 255 / 0.06);
+    --mod-actionbutton-background-color-down: rgb(255 255 255 / 0.12);
+    --mod-actionbutton-background-color-focus: rgb(255 255 255 / 0.06);
+    --mod-actionbutton-background-color-default-selected-emphasized: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    --mod-actionbutton-background-color-hover-selected-emphasized: color-mix(in srgb, var(--color-accent) 24%, transparent);
+    --mod-actionbutton-background-color-down-selected-emphasized: color-mix(in srgb, var(--color-accent) 32%, transparent);
+    --mod-actionbutton-background-color-focus-selected-emphasized: color-mix(in srgb, var(--color-accent) 24%, transparent);
+    --mod-actionbutton-content-color-default-selected-emphasized: var(--color-accent);
+    --mod-actionbutton-content-color-hover-selected-emphasized: #f39a52;
+    --mod-actionbutton-content-color-down-selected-emphasized: var(--color-accent);
+    --mod-actionbutton-content-color-focus-selected-emphasized: #f39a52;
+    --mod-actionbutton-focus-indicator-color: var(--color-accent);
+    --mod-actionbutton-border-radius: 6px;
+    transition: transform 0.12s ease;
+  }
+  .rail-btn:active,
+  .bar-btn:active {
+    transform: scale(0.92);
+  }
+
+  sp-switch {
+    --mod-switch-background-color-selected-default: var(--color-accent-fill);
+    --mod-switch-background-color-selected-hover: var(--color-accent-hover);
+    --mod-switch-background-color-selected-down: #a65418;
+    --mod-switch-background-color-selected-focus: var(--color-accent-hover);
+    --mod-switch-border-color-selected-default: var(--color-accent-fill);
+    --mod-switch-border-color-selected-hover: var(--color-accent-hover);
+    --mod-switch-border-color-selected-down: #a65418;
+    --mod-switch-border-color-selected-focus: var(--color-accent-hover);
+  }
+
+  .panel-section {
+    @apply border-b border-white/6 px-4 py-4 transition-colors duration-200;
+  }
+  .panel-section:focus-within {
+    @apply bg-white/[0.015];
+  }
+  .panel-section:focus-within > .section-title {
+    @apply text-accent;
+  }
+  .panel-section:target {
+    animation: flash 1.2s ease-out;
+  }
+
+  .section-title {
+    @apply mb-3 text-[13px] font-semibold tracking-wide text-ink-100 transition-colors;
+  }
+
+  .field-label {
+    @apply mb-1 block text-[11px] text-ink-300;
+  }
+
+  .num-field {
+    @apply flex h-7 items-center gap-2 rounded-[5px] border border-transparent bg-ink-900 pr-2 pl-2 text-[12px] text-ink-100 transition-[border-color,background-color];
+  }
+  .num-field:hover {
+    @apply border-white/10;
+  }
+  .num-field:focus-within {
+    @apply border-accent bg-ink-900;
+  }
+  .num-field > span {
+    @apply cursor-ew-resize text-[11px] font-semibold text-ink-300 select-none;
+  }
+  .num-field input {
+    @apply w-full min-w-0 bg-transparent text-right tabular-nums outline-none;
+  }
+
+  .text-link {
+    @apply rounded-sm text-[13px] text-accent underline-offset-4 transition-colors outline-none;
+  }
+  .text-link:hover {
+    @apply text-[#f39a52] underline;
+  }
+  .text-link:active {
+    @apply text-accent-fill;
+  }
+  .text-link:focus-visible {
+    @apply underline ring-2 ring-accent ring-offset-2 ring-offset-ink-600;
+  }
+
+  .tooltip {
+    @apply pointer-events-none absolute z-50 rounded-md bg-ink-100 px-2 py-1 text-[11px] font-medium whitespace-nowrap text-ink-900 opacity-0 shadow-lg transition-opacity duration-100;
+  }
+  .has-tip:hover > .tooltip,
+  .has-tip:focus-visible > .tooltip {
+    @apply opacity-100 delay-500;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, #2a2a2a 0%, #333 40%, #2a2a2a 80%) 0 0 / 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
 }
 
-::-webkit-scrollbar-track {
-    background: #171a21;
+@keyframes flash {
+  0% { background-color: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+  100% { background-color: transparent; }
 }
 
-::-webkit-scrollbar-thumb {
-    background: #2a475e;
-    border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #66c0f4;
-}
-
-/* Hide scrollbar for filmstrip */
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-
-.no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.animate-fadeIn {
-    animation: fadeIn 0.25s ease-out forwards;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

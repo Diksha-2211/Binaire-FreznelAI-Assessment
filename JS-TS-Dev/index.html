@@ -1,17 +1,20 @@
 <!doctype html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#171a21" />
-    <title>Cyberpunk 2077 on Steam</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path fill='%2366c0f4' d='M20 2C10.06 2 2 10.06 2 20c0 7.85 5.04 14.53 12.13 16.94l4.63-6.72a6.47 6.47 0 01-.6-2.72c0-3.59 2.91-6.5 6.5-6.5s6.5 2.91 6.5 6.5-2.91 6.5-6.5 6.5c-.88 0-1.72-.18-2.48-.5l-4.73 6.87A17.93 17.93 0 0020 38c9.94 0 18-8.06 18-18S29.94 2 20 2zm4.66 28.5a4.01 4.01 0 110-8.02 4.01 4.01 0 010 8.02z'/></svg>" />
-</head>
-
-<body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-</body>
-
+    <meta name="theme-color" content="#1f1f1f" />
+    <meta name="description" content="JIVE Video Tool - layer animation editor" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>JIVE Video Tool</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <sp-theme system="spectrum" color="dark" scale="medium" id="theme">
+      <div id="app" class="app-frame"></div>
+    </sp-theme>
+    <div id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
