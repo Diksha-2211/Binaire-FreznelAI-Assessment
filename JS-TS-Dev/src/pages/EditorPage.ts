@@ -35,6 +35,12 @@ const RIGHT: RailItem[] = [
 ];
 const RIGHT_BOTTOM: RailItem[] = [{ id: 'panel', icon: 'sp-icon-rail-right', label: 'Toggle panel', key: '\\' }];
 
+const SECTION_FOR: Partial<Record<Tool, string>> = {
+  layers: 'layer-animation',
+  move: 'transform',
+  adjust: 'animate-properties',
+};
+
 const TOOL_KEYS: Record<string, Tool> = { a: 'adjust', v: 'move', b: 'brush', s: 'sticker', j: 'heal', u: 'shape', l: 'layers', t: 'text', c: 'crop' };
 
 export class EditorPage extends Component {
@@ -106,8 +112,17 @@ export class EditorPage extends Component {
     const item = RIGHT.find((r) => r.id === id);
     if (!item?.tool) return;
     this.editor.setTool(item.tool);
-    if (item.tool === 'layers' || item.tool === 'adjust') this.editor.togglePanel(true);
-    else toast(`${item.label} tool selected`, 'neutral', 1500);
+    const section = SECTION_FOR[item.tool];
+    if (section) {
+      this.editor.togglePanel(true);
+      // Hash anchor so the section gets :target styling; the router ignores non-route hashes.
+      requestAnimationFrame(() => {
+        location.hash = section;
+        document.getElementById(section)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    } else {
+      toast(`${item.label} tool selected`, 'neutral', 1500);
+    }
   }
 
   private shortcuts(e: KeyboardEvent) {

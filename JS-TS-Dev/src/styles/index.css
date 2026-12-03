@@ -13,11 +13,11 @@
   --color-ink-600: #2c2c2c;
   --color-ink-500: #353535;
   --color-ink-400: #444444;
-  --color-ink-300: #8a8a8a;
+  --color-ink-300: #999999;
   --color-ink-200: #b4b4b4;
   --color-ink-100: #e8e8e8;
 
-  /* Text orange is 6.9:1 on ink-800; the fill orange carries white text at 4.6:1. */
+  /* Text orange is 6.25:1 on ink-800; the fill orange carries white text at 4.52:1. */
   --color-accent: #e8873a;
   --color-accent-fill: #b65f1d;
   --color-accent-hover: #c86c26;

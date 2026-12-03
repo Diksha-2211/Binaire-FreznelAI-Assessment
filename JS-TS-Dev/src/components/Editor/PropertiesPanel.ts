@@ -66,7 +66,7 @@ export class PropertiesPanel extends Component {
             <h3 id="sec-props" class="section-title">Animation Properties</h3>
             <div class="flex items-center justify-between">
               <label for="animate" class="text-[12px] text-ink-200">Play Animation</label>
-              <sp-switch id="animate" emphasized size="s" aria-label="Play animation"></sp-switch>
+              <sp-switch id="animate" emphasized size="s"><span class="sr-only">Play animation</span></sp-switch>
             </div>
             <sp-slider id="speed" class="mt-2 w-full" label="Animation Speed" min="1" max="100" step="1" size="s" editable></sp-slider>
 
@@ -74,7 +74,7 @@ export class PropertiesPanel extends Component {
             <div class="flex items-center gap-2" role="group" aria-labelledby="lbl-tint">
               <label class="num-field flex-1">
                 <span aria-hidden="true">Hex</span>
-                <sp-swatch class="tint-swatch" size="xs" rounding="full" aria-hidden="true"></sp-swatch>
+                <span class="tint-swatch size-4 shrink-0 rounded-full border border-white/20" aria-hidden="true"></span>
                 <input class="hex-input !text-left uppercase" type="text" maxlength="7" spellcheck="false" aria-label="Tint hex colour" />
               </label>
               <label class="tint-picker relative grid size-7 cursor-pointer place-items-center rounded-[5px] bg-ink-900 outline-none transition-colors hover:bg-ink-500 focus-within:ring-2 focus-within:ring-accent">
@@ -194,7 +194,7 @@ export class PropertiesPanel extends Component {
     this.fields.get('animate')!.checked = layer.animate;
 
     if (document.activeElement !== this.hexInput) this.hexInput.value = layer.tint.toUpperCase();
-    this.swatch.setAttribute('color', layer.tint);
+    this.swatch.style.background = layer.tint;
     (this.el.querySelector('input[type="color"]') as HTMLInputElement).value = layer.tint;
     const presets = this.el.querySelector<HTMLElement & { selected: string[] }>('.presets')!;
     presets.selected = SWATCHES.includes(layer.tint) ? [layer.tint] : [];

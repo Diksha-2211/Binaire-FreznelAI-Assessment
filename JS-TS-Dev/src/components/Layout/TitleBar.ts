@@ -19,14 +19,14 @@ export class TitleBar extends Component {
       html(`
       <header class="titlebar relative z-20 flex h-[38px] shrink-0 items-center border-b border-black/40 bg-ink-600 px-3 select-none">
         <div class="flex items-center gap-2">
-          <div class="traffic group/lights flex items-center gap-2 pr-2" role="group" aria-label="Window">
-            <button type="button" class="light size-3 rounded-full bg-[#ff5f57] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-ink-600 active:brightness-75" data-act="logout" aria-label="Sign out">
+          <div class="traffic group/lights flex items-center pr-1" role="group" aria-label="Window">
+            <button type="button" class="light size-6 rounded-full border-[6px] border-transparent bg-clip-padding bg-[#ff5f57] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-ink-600 active:brightness-75" data-act="logout" aria-label="Sign out">
               <svg viewBox="0 0 12 12" class="size-3 opacity-0 group-hover/lights:opacity-100 group-focus-within/lights:opacity-100"><path d="M4 4l4 4M8 4l-4 4" stroke="#4d0000" stroke-width="1.2"/></svg>
             </button>
-            <button type="button" class="light size-3 rounded-full bg-[#febc2e] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-ink-600 active:brightness-75" data-act="panel" aria-label="Toggle properties panel">
+            <button type="button" class="light size-6 rounded-full border-[6px] border-transparent bg-clip-padding bg-[#febc2e] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-ink-600 active:brightness-75" data-act="panel" aria-label="Toggle properties panel">
               <svg viewBox="0 0 12 12" class="size-3 opacity-0 group-hover/lights:opacity-100 group-focus-within/lights:opacity-100"><path d="M3 6h6" stroke="#5a3d00" stroke-width="1.2"/></svg>
             </button>
-            <button type="button" class="light size-3 rounded-full bg-[#28c840] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-ink-600 active:brightness-75" data-act="fullscreen" aria-label="Toggle full screen">
+            <button type="button" class="light size-6 rounded-full border-[6px] border-transparent bg-clip-padding bg-[#28c840] outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-ink-600 active:brightness-75" data-act="fullscreen" aria-label="Toggle full screen">
               <svg viewBox="0 0 12 12" class="size-3 opacity-0 group-hover/lights:opacity-100 group-focus-within/lights:opacity-100"><path d="M4 8V4.5L7.5 8zM8 4v3.5L4.5 4z" fill="#0b4d12"/></svg>
             </button>
           </div>
